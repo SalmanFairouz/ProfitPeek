@@ -151,7 +151,7 @@ export default function UploadFlow({ onUploadSuccess }) {
         <div className="flex flex-col gap-4">
           <FileUpload file={file} onFile={setFile} onClear={() => setFile(null)} />
           <div className="flex items-center justify-between gap-4">
-            <p className="text-[13px] text-slate-500">Files are processed in-region and removed from temp storage after extraction.</p>
+            <p className="text-[13px] text-slate-500">Your PDF is held in memory, sent to Anthropic's API for extraction, and never stored by the app.</p>
             <Button size="lg" disabled={!file} onClick={startExtraction}>
               Next
             </Button>
