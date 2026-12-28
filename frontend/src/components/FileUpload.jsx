@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import Button from './Button';
 import { formatBytes } from '../api/normalize';
 
-const MAX_BYTES = 20 * 1024 * 1024;
+const MAX_BYTES = 15 * 1024 * 1024;
 
 /**
  * Drag-and-drop PDF picker. Validates type + size locally before the parent uploads.

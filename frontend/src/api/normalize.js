@@ -63,12 +63,38 @@ export const CONFIDENCE_STYLES = {
   low: { label: 'Low', className: 'bg-rose-50 text-rose-700' },
 };
 
-export const formatMoney = (n, currency = 'USD') =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(Number(n) || 0);
+const CURRENCY_CODE_RE = /^[A-Z]{3}$/;
+
+/** Only real 3-letter ISO 4217 codes are safe to hand to Intl.NumberFormat. */
+export const isValidCurrencyCode = (c) => CURRENCY_CODE_RE.test(String(c || '').trim().toUpperCase());
+
+/**
+ * Formats money for display. Already-saved reports can carry a bad/legacy currency
+ * string (Intl.NumberFormat throws a RangeError on anything that isn't a real ISO
+ * code) — fall back to a plain number instead of crashing the page.
+ */
+export const formatMoney = (n, currency = 'USD') => {
+  const amount = Number(n) || 0;
+  const code = String(currency || '').trim().toUpperCase();
+  if (!isValidCurrencyCode(code)) return `${formatNumber(amount)}${code ? ` ${code}` : ''}`;
+  try {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: code, maximumFractionDigits: 0 }).format(amount);
+  } catch {
+    return `${formatNumber(amount)}${code ? ` ${code}` : ''}`;
+  }
+};
 
 export const formatNumber = (n) => new Intl.NumberFormat('en-US').format(Number(n) || 0);
 
-export const parseMoney = (s) => Number(String(s).replace(/[^0-9.-]/g, '')) || 0;
+/** Accepts partial typed input (minus sign, decimal point) and accounting-style parens for negatives, e.g. "(500)" → -500. */
+export const parseMoney = (s) => {
+  const str = String(s).trim();
+  const negative = /^\(.*\)$/.test(str) || str.startsWith('-');
+  const cleaned = str.replace(/[^0-9.]/g, '');
+  const n = Number(cleaned);
+  if (!cleaned || Number.isNaN(n)) return 0;
+  return negative ? -Math.abs(n) : n;
+};
 
 export const formatDate = (d) => {
   const date = new Date(d);
