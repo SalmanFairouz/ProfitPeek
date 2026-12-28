@@ -97,8 +97,8 @@ export default function ReportDetail({ reportId: reportIdProp }) {
     return (
       <div className="mx-auto max-w-lg px-5 py-16">
         <Card className="flex flex-col items-center gap-3 text-center">
-          <p className="text-base font-semibold text-slate-900">We couldn’t load this report</p>
-          <p className="text-sm text-slate-500">{error || 'It may have been deleted.'}</p>
+          <p className="text-base font-semibold text-ink">We couldn’t load this report</p>
+          <p className="text-sm text-ink-subtle">{error || 'It may have been deleted.'}</p>
           <div className="mt-2 flex gap-2.5">
             <Button variant="secondary" onClick={load}>
               Retry
@@ -114,10 +114,10 @@ export default function ReportDetail({ reportId: reportIdProp }) {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 px-5 py-8 md:px-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[26px] font-semibold tracking-tight text-slate-900">
+          <h1 className="text-[26px] font-semibold tracking-tight text-ink">
             {report.companyName || report.company || 'Untitled company'}
           </h1>
-          <p className="text-[13.5px] text-slate-500">
+          <p className="text-[13.5px] text-ink-subtle">
             {report.filename} · uploaded {formatDate(report.createdAt || report.uploadedAt)}
           </p>
         </div>
@@ -148,25 +148,25 @@ export default function ReportDetail({ reportId: reportIdProp }) {
             <table className="w-full border-collapse">
               <caption className="sr-only">Extracted income statement</caption>
               <thead>
-                <tr className="bg-slate-50/80">
+                <tr className="bg-fill-1/80">
                   <SortableTh onClick={() => toggleSort('label')} active={sort.key === 'label'} dir={sort.dir}>
                     Line item
                   </SortableTh>
                   <SortableTh align="right" onClick={() => toggleSort('value')} active={sort.key === 'value'} dir={sort.dir}>
                     Amount ({currency})
                   </SortableTh>
-                  <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                  <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-subtle">
                     Confidence
                   </th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.key} className="border-t border-slate-100 transition-colors hover:bg-slate-50/60">
-                    <td className={`px-5 py-3 text-[14.5px] text-slate-700 ${row.subtotal ? 'font-semibold' : ''}`}>
+                  <tr key={row.key} className="border-t border-line-soft transition-colors hover:bg-fill-1/60">
+                    <td className={`px-5 py-3 text-[14.5px] text-ink-soft ${row.subtotal ? 'font-semibold' : ''}`}>
                       {row.label}
                     </td>
-                    <td className="px-5 py-3 text-right font-mono text-[14.5px] text-slate-900">
+                    <td className="px-5 py-3 text-right font-mono text-[14.5px] text-ink">
                       {row.value.toLocaleString('en-US')}
                     </td>
                     <td className="px-5 py-3 text-right">
@@ -180,7 +180,7 @@ export default function ReportDetail({ reportId: reportIdProp }) {
         </Card>
       </div>
 
-      <Link to="/dashboard" className="text-[13.5px] font-medium text-brand-700 hover:text-emerald-700">
+      <Link to="/dashboard" className="text-[13.5px] font-medium text-brand-ink hover:text-positive">
         ← Back to dashboard
       </Link>
 
@@ -209,11 +209,11 @@ function SortableTh({ children, onClick, active, dir, align = 'left' }) {
     <th
       scope="col"
       aria-sort={active ? (dir === 1 ? 'ascending' : 'descending') : 'none'}
-      className={`px-5 py-3 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 ${
+      className={`px-5 py-3 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-subtle ${
         align === 'right' ? 'text-right' : 'text-left'
       }`}
     >
-      <button type="button" onClick={onClick} className="inline-flex items-center gap-1 hover:text-slate-700">
+      <button type="button" onClick={onClick} className="inline-flex items-center gap-1 hover:text-ink-soft">
         {children}
         <span aria-hidden="true">{active ? (dir === 1 ? '↑' : '↓') : ''}</span>
       </button>

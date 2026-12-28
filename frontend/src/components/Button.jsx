@@ -1,10 +1,10 @@
 const VARIANTS = {
-  primary: 'bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700',
-  accent: 'bg-accent-500 text-brand-950 hover:bg-accent-600 focus-visible:outline-accent-600',
-  secondary: 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 focus-visible:outline-brand-700',
-  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 focus-visible:outline-brand-700',
-  danger: 'bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 focus-visible:outline-rose-600',
-  dangerSolid: 'bg-rose-700 text-white hover:bg-rose-800 focus-visible:outline-rose-700',
+  primary: 'bg-primary text-white hover:bg-primary-hover focus-visible:outline-focus',
+  accent: 'bg-highlight text-brand-950 hover:bg-highlight-hover focus-visible:outline-focus-highlight',
+  secondary: 'bg-surface text-ink-soft border border-line hover:bg-fill-1 focus-visible:outline-focus',
+  ghost: 'bg-transparent text-ink-muted hover:bg-fill-2 focus-visible:outline-focus',
+  danger: 'bg-surface text-danger border border-danger-line hover:bg-danger-soft focus-visible:outline-danger-outline',
+  dangerSolid: 'bg-danger-solid text-white hover:bg-danger-solid-hover focus-visible:outline-danger',
 };
 
 const SIZES = {
@@ -33,7 +33,7 @@ export default function Button({
       className={[
         'inline-flex items-center justify-center font-semibold transition-colors duration-150',
         'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
-        'active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0',
+        'active:translate-y-px disabled:cursor-not-allowed disabled:opacity-disabled disabled:active:translate-y-0',
         VARIANTS[variant] || VARIANTS.primary,
         SIZES[size] || SIZES.md,
         fullWidth ? 'w-full' : '',

@@ -4,17 +4,165 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Every theme colour lives here, as "R G B" so Tailwind can add opacity (bg-surface/90).
+ * tailwind.config.js maps each one to a class name: --surface is bg-surface, --ink is text-ink.
+ * To change a colour in one mode, edit it here; components never need a dark: class.
+ */
 @layer base {
+  :root {
+    /* Layers, back to front */
+    --canvas: 248 250 252;
+    --surface: 255 255 255;
+    --raised: 255 255 255;
+    --raised-line: 255 255 255;
+    --field: 255 255 255;
+
+    /* Fills on top of a layer: hover, tracks, skeletons, inactive controls */
+    --fill-1: 248 250 252;
+    --fill-2: 241 245 249;
+    --fill-3: 226 232 240;
+    --fill-4: 203 213 225;
+
+    /* Borders */
+    --line-soft: 241 245 249;
+    --line: 226 232 240;
+    --line-strong: 203 213 225;
+    --line-stronger: 148 163 184;
+    --line-field: 226 232 240;
+
+    /* Text */
+    --ink: 15 23 42;
+    --ink-soft: 51 65 85;
+    --ink-muted: 71 85 105;
+    --ink-subtle: 100 116 139;
+    --ink-faint: 148 163 184;
+
+    /* Brand teal */
+    --primary: 15 76 92;
+    --primary-hover: 11 58 71;
+    --brand-ink: 15 76 92;
+    --brand-soft: 233 241 241;
+    --focus: 15 76 92;
+    --hero-from: 15 76 92;
+    --hero-to: 11 50 61;
+    --logo-tile: 23 201 138;
+
+    /* Brand green */
+    --highlight: 23 201 138;
+    --highlight-hover: 18 184 125;
+    --on-highlight: 255 255 255;
+    --focus-highlight: 18 184 125;
+
+    /* Status */
+    --positive: 4 120 87;
+    --positive-strong: 6 78 59;
+    --positive-soft: 236 253 245;
+    --positive-line: 167 243 208;
+    --caution: 180 83 9;
+    --caution-soft: 255 251 235;
+    --danger: 190 18 60;
+    --danger-strong: 159 18 57;
+    --danger-soft: 255 241 242;
+    --danger-line: 254 205 211;
+    --danger-field: 253 164 175;
+    --danger-focus: 244 63 94;
+    --danger-outline: 225 29 72;
+    --danger-solid: 190 18 60;
+    --danger-solid-hover: 159 18 57;
+
+    /* Toast */
+    --toast: 11 50 61;
+    --toast-line: 11 50 61;
+
+    /* Complete values: these need a different opacity in each mode */
+    --scrim-modal: rgb(6 35 43 / 0.45);
+    --scrim-drawer: rgb(6 35 43 / 0.4);
+    --focus-ring: rgb(59 130 246 / 0.5);
+    --disabled-opacity: 0.6;
+  }
+
+  .dark {
+    /* Layers, back to front */
+    --canvas: 9 23 28;
+    --surface: 16 37 44;
+    --raised: 25 54 63;
+    --raised-line: 52 89 106;
+    --field: 11 28 34;
+
+    /* Fills on top of a layer: hover, tracks, skeletons, inactive controls */
+    --fill-1: 23 49 58;
+    --fill-2: 31 62 72;
+    --fill-3: 40 74 84;
+    --fill-4: 94 135 146;
+
+    /* Borders */
+    --line-soft: 30 59 68;
+    --line: 45 80 91;
+    --line-strong: 68 112 125;
+    --line-stronger: 99 146 160;
+    --line-field: 79 121 134;
+
+    /* Text */
+    --ink: 230 239 240;
+    --ink-soft: 204 218 220;
+    --ink-muted: 182 200 203;
+    --ink-subtle: 172 193 197;
+    --ink-faint: 161 183 188;
+
+    /* Brand teal */
+    --primary: 22 110 130;
+    --primary-hover: 18 91 108;
+    --brand-ink: 143 199 202;
+    --brand-soft: 23 65 76;
+    --focus: 143 199 202;
+    --hero-from: 15 76 92;
+    --hero-to: 6 35 43;
+    --logo-tile: 11 50 61;
+
+    /* Brand green */
+    --highlight: 18 184 125;
+    --highlight-hover: 23 166 115;
+    --on-highlight: 6 35 43;
+    --focus-highlight: 59 215 158;
+
+    /* Status */
+    --positive: 95 203 163;
+    --positive-strong: 205 235 223;
+    --positive-soft: 18 57 47;
+    --positive-line: 43 102 84;
+    --caution: 230 190 122;
+    --caution-soft: 59 48 26;
+    --danger: 242 165 175;
+    --danger-strong: 248 203 209;
+    --danger-soft: 60 32 41;
+    --danger-line: 124 63 76;
+    --danger-field: 192 100 116;
+    --danger-focus: 229 133 147;
+    --danger-outline: 242 165 175;
+    --danger-solid: 174 49 73;
+    --danger-solid-hover: 150 40 61;
+
+    /* Toast */
+    --toast: 32 70 80;
+    --toast-line: 63 104 117;
+
+    --scrim-modal: rgb(2 9 12 / 0.7);
+    --scrim-drawer: rgb(2 9 12 / 0.65);
+    --focus-ring: rgb(143 199 202 / 0.25);
+    --disabled-opacity: 0.75;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-slate-50 font-sans text-slate-900;
+    @apply bg-canvas font-sans text-ink;
   }
   a {
-    @apply text-brand-700;
+    @apply text-brand-ink;
   }
   a:hover {
-    @apply text-emerald-700;
+    @apply text-positive;
   }
 }

@@ -18,7 +18,7 @@ export default function Input({
   return (
     <div className={`flex flex-col gap-1.5 ${containerClassName}`}>
       {label ? (
-        <label htmlFor={id} className="text-[13px] font-medium text-slate-700">
+        <label htmlFor={id} className="text-[13px] font-medium text-ink-soft">
           {label}
         </label>
       ) : null}
@@ -29,11 +29,11 @@ export default function Input({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
           className={[
-            'h-11 w-full rounded-xl border bg-white px-3 text-[15px] text-slate-900 placeholder:text-slate-400',
+            'h-11 w-full rounded-xl border bg-field px-3 text-[15px] text-ink placeholder:text-ink-faint',
             'transition-colors duration-150 focus:outline-none focus:ring-4',
             error
-              ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/15'
-              : 'border-slate-200 focus:border-brand-700 focus:ring-brand-700/12',
+              ? 'border-danger-field focus:border-danger-focus focus:ring-danger-focus/15'
+              : 'border-line-field focus:border-focus focus:ring-focus-ring',
             rightSlot ? 'pr-24' : '',
             className,
           ].join(' ')}
@@ -43,11 +43,11 @@ export default function Input({
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="text-[13px] text-rose-700">
+        <p id={errorId} role="alert" className="text-[13px] text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-[13px] text-slate-500">
+        <p id={hintId} className="text-[13px] text-ink-subtle">
           {hint}
         </p>
       ) : null}

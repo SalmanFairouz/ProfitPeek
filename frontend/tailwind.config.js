@@ -1,3 +1,16 @@
+// Theme colours that switch between light and dark. Values are defined in src/index.css.
+const themeColors = Object.fromEntries(
+  [
+    'canvas', 'surface', 'raised', 'raised-line', 'field', 'fill-1', 'fill-2', 'fill-3', 'fill-4',
+    'line-soft', 'line', 'line-strong', 'line-stronger', 'line-field', 'ink', 'ink-soft', 'ink-muted',
+    'ink-subtle', 'ink-faint', 'primary', 'primary-hover', 'brand-ink', 'brand-soft', 'focus',
+    'hero-from', 'hero-to', 'logo-tile', 'highlight', 'highlight-hover', 'on-highlight',
+    'focus-highlight', 'positive', 'positive-strong', 'positive-soft', 'positive-line', 'caution',
+    'caution-soft', 'danger', 'danger-strong', 'danger-soft', 'danger-line', 'danger-field',
+    'danger-focus', 'danger-outline', 'danger-solid', 'danger-solid-hover', 'toast', 'toast-line',
+  ].map((name) => [name, `rgb(var(--${name}) / <alpha-value>)`]),
+);
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
@@ -5,6 +18,10 @@ export default {
   theme: {
     extend: {
       colors: {
+        ...themeColors,
+        'scrim-modal': 'var(--scrim-modal)',
+        'scrim-drawer': 'var(--scrim-drawer)',
+        'focus-ring': 'var(--focus-ring)',
         brand: {
           50: '#E9F1F1',
           100: '#CFE1E1',
@@ -21,6 +38,12 @@ export default {
           500: '#17C98A',
           600: '#12B87D',
         },
+      },
+      opacity: {
+        disabled: 'var(--disabled-opacity)',
+      },
+      backgroundImage: {
+        stripes: 'repeating-linear-gradient(135deg, rgb(var(--fill-1)) 0 8px, rgb(var(--fill-2)) 8px 16px)',
       },
       fontFamily: {
         sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],

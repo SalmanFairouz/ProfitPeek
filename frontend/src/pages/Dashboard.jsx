@@ -55,8 +55,8 @@ export default function Dashboard() {
     <div className="flex flex-col gap-7 px-5 py-8 md:px-10">
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[29px] font-semibold tracking-tight text-slate-900">Welcome back, {firstName}</h1>
-          <p className="text-[15px] text-slate-500">
+          <h1 className="text-[29px] font-semibold tracking-tight text-ink">Welcome back, {firstName}</h1>
+          <p className="text-[15px] text-ink-subtle">
             {loading ? 'Loading your reports…' : `You have ${reports.length} ${reports.length === 1 ? 'report' : 'reports'}.`}
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function Dashboard() {
 
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-[17px] font-semibold text-slate-900">Your reports</h2>
+          <h2 className="text-[17px] font-semibold text-ink">Your reports</h2>
           <Input
             type="search"
             aria-label="Search reports by filename or company"
@@ -92,8 +92,8 @@ export default function Dashboard() {
         </div>
 
         {error ? (
-          <Card className="flex flex-wrap items-center justify-between gap-4 border-rose-200 bg-rose-50">
-            <p className="text-sm text-rose-800">{error}</p>
+          <Card className="flex flex-wrap items-center justify-between gap-4 border-danger-line bg-danger-soft">
+            <p className="text-sm text-danger-strong">{error}</p>
             <Button variant="secondary" size="sm" onClick={refresh}>
               Try again
             </Button>
@@ -106,10 +106,10 @@ export default function Dashboard() {
           </Card>
         ) : visible.length === 0 ? (
           <Card className="flex flex-col items-center gap-2 border-dashed py-14 text-center">
-            <p className="text-base font-semibold text-slate-900">
+            <p className="text-base font-semibold text-ink">
               {query ? `No reports match “${query}”` : 'No reports yet'}
             </p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-ink-subtle">
               {query ? 'Try a different filename or company name.' : 'Upload your first income statement to get started.'}
             </p>
             {!query ? (
@@ -163,22 +163,22 @@ function ReportCard({ report, onView, onEdit, onDelete }) {
       <button
         type="button"
         onClick={onView}
-        className="flex flex-col gap-3 p-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+        className="flex flex-col gap-3 p-4 text-left transition-colors hover:bg-fill-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
-        <div className="flex h-28 flex-col justify-between rounded-xl border border-slate-100 bg-[repeating-linear-gradient(135deg,#f8fafc_0_8px,#f1f5f9_8px_16px)] p-3">
-          <span className="font-mono text-[10.5px] tracking-[0.06em] text-slate-400">INCOME STATEMENT</span>
-          <span className="font-mono text-xl text-brand-700">{revenue ? formatMoney(revenue, currency) : '—'}</span>
+        <div className="flex h-28 flex-col justify-between rounded-xl border border-line-soft bg-stripes p-3">
+          <span className="font-mono text-[10.5px] tracking-[0.06em] text-ink-faint">INCOME STATEMENT</span>
+          <span className="font-mono text-xl text-brand-ink">{revenue ? formatMoney(revenue, currency) : '—'}</span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="text-[15px] font-semibold tracking-tight text-slate-900">
+          <span className="text-[15px] font-semibold tracking-tight text-ink">
             {report.companyName || report.company || 'Untitled company'}
           </span>
-          <span className="truncate text-[13px] text-slate-500">{report.filename}</span>
+          <span className="truncate text-[13px] text-ink-subtle">{report.filename}</span>
         </div>
       </button>
 
-      <div className="flex items-center justify-between gap-2 border-t border-slate-100 px-4 py-3">
-        <span className="text-[12.5px] text-slate-500">{formatDate(report.createdAt || report.uploadedAt)}</span>
+      <div className="flex items-center justify-between gap-2 border-t border-line-soft px-4 py-3">
+        <span className="text-[12.5px] text-ink-subtle">{formatDate(report.createdAt || report.uploadedAt)}</span>
         <div className="flex gap-1.5">
           <Button variant="ghost" size="sm" onClick={onView} aria-label={`View ${report.filename}`}>
             View
@@ -186,7 +186,7 @@ function ReportCard({ report, onView, onEdit, onDelete }) {
           <Button variant="ghost" size="sm" onClick={onEdit} aria-label={`Edit ${report.filename}`}>
             Edit
           </Button>
-          <Button variant="ghost" size="sm" className="text-rose-700" onClick={onDelete} aria-label={`Delete ${report.filename}`}>
+          <Button variant="ghost" size="sm" className="text-danger" onClick={onDelete} aria-label={`Delete ${report.filename}`}>
             Delete
           </Button>
         </div>

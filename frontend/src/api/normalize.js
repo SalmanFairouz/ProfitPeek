@@ -58,9 +58,9 @@ export function fromRows(rows) {
 export const confidenceTier = (c) => (c >= 0.95 ? 'high' : c >= 0.85 ? 'medium' : 'low');
 
 export const CONFIDENCE_STYLES = {
-  high: { label: 'High', className: 'bg-emerald-50 text-emerald-700' },
-  medium: { label: 'Check', className: 'bg-amber-50 text-amber-700' },
-  low: { label: 'Low', className: 'bg-rose-50 text-rose-700' },
+  high: { label: 'High', className: 'bg-positive-soft text-positive' },
+  medium: { label: 'Check', className: 'bg-caution-soft text-caution' },
+  low: { label: 'Low', className: 'bg-danger-soft text-danger' },
 };
 
 const CURRENCY_CODE_RE = /^[A-Z]{3}$/;

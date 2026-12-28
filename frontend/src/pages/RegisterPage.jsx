@@ -51,8 +51,8 @@ export default function RegisterPage({ onSuccess }) {
     <AuthLayout>
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
         <header className="flex flex-col gap-2">
-          <h1 className="text-[27px] font-semibold tracking-tight text-slate-900">Create your account</h1>
-          <p className="text-sm text-slate-500">Free while you evaluate — 2 PDF extractions included.</p>
+          <h1 className="text-[27px] font-semibold tracking-tight text-ink">Create your account</h1>
+          <p className="text-sm text-ink-subtle">Free while you evaluate — 2 PDF extractions included.</p>
         </header>
 
         <div className="flex flex-col gap-4">
@@ -85,7 +85,7 @@ export default function RegisterPage({ onSuccess }) {
           />
 
           {errors.form ? (
-            <p role="alert" className="rounded-xl bg-rose-50 px-3.5 py-3 text-[13px] leading-relaxed text-rose-800">
+            <p role="alert" className="rounded-xl bg-danger-soft px-3.5 py-3 text-[13px] leading-relaxed text-danger-strong">
               {errors.form}
             </p>
           ) : null}
@@ -94,9 +94,9 @@ export default function RegisterPage({ onSuccess }) {
             {loading ? 'Creating account…' : 'Create account'}
           </Button>
 
-          <p className="text-center text-[13.5px] text-slate-500">
+          <p className="text-center text-[13.5px] text-ink-subtle">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-brand-700 hover:text-emerald-700">
+            <Link to="/login" className="font-semibold text-brand-ink hover:text-positive">
               Sign in
             </Link>
           </p>
