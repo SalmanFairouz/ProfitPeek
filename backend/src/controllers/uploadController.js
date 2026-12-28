@@ -2,7 +2,7 @@ const { PDFDocument } = require("pdf-lib");
 const prisma = require("../lib/prisma");
 const anthropic = require("../lib/anthropic");
 const serializeReport = require("../utils/serializeReport");
-const { LINE_ITEM_KEYS, incomeStatementSchema } = require("../schemas/incomeStatement");
+const { LINE_ITEM_KEYS, extractedIncomeStatementSchema } = require("../schemas/incomeStatement");
 const { MAX_UPLOADS_PER_USER, MAX_PDF_PAGES } = require("../constants");
 
 const EXTRACTION_MODEL = "claude-haiku-4-5";
@@ -60,7 +60,7 @@ async function extractIncomeStatement(buffer) {
 
   const toolUse = message.content.find((block) => block.type === "tool_use");
   if (!toolUse) throw new Error("Claude did not return structured data");
-  return incomeStatementSchema.parse(toolUse.input);
+  return extractedIncomeStatementSchema.parse(toolUse.input);
 }
 
 async function upload(req, res) {

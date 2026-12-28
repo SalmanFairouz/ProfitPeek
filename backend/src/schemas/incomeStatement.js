@@ -35,4 +35,15 @@ const incomeStatementSchema = z.object({
   lineItems: lineItemsSchema.default({}),
 });
 
-module.exports = { LINE_ITEM_KEYS, lineItemValueSchema, lineItemsSchema, incomeStatementSchema };
+// For AI output only: an unusable currency falls back to USD instead of failing the upload.
+const extractedIncomeStatementSchema = incomeStatementSchema.extend({
+  currency: currencySchema.catch("USD"),
+});
+
+module.exports = {
+  LINE_ITEM_KEYS,
+  lineItemValueSchema,
+  lineItemsSchema,
+  incomeStatementSchema,
+  extractedIncomeStatementSchema,
+};
