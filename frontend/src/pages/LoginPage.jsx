@@ -15,7 +15,6 @@ export default function LoginPage({ onSuccess }) {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -30,7 +29,6 @@ export default function LoginPage({ onSuccess }) {
     try {
       // POST /auth/login → { token }; AuthContext stores it in localStorage.
       await login(email.trim(), password);
-      if (!remember) sessionStorage.setItem('pp_session_only', '1');
       toast.success('Signed in');
       onSuccess?.();
       navigate(redirectTo, { replace: true });
@@ -73,21 +71,6 @@ export default function LoginPage({ onSuccess }) {
             }}
             error={error}
           />
-
-          <div className="flex items-center justify-between gap-3">
-            <label className="flex cursor-pointer items-center gap-2.5 text-[13.5px] text-slate-700">
-              <input
-                type="checkbox"
-                checked={remember}
-                onChange={(e) => setRemember(e.target.checked)}
-                className="h-4 w-4 cursor-pointer accent-brand-700"
-              />
-              Remember me
-            </label>
-            <Link to="/forgot-password" className="text-[13.5px] font-medium text-brand-700 hover:text-emerald-700">
-              Forgot password?
-            </Link>
-          </div>
 
           <Button type="submit" loading={loading} fullWidth>
             {loading ? 'Signing in…' : 'Sign in'}

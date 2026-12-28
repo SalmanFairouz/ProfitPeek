@@ -21,19 +21,9 @@ export default function AuthLayout({ children }) {
             Drop a PDF, get structured financials in seconds — every figure scored by extraction confidence so you know
             exactly what to double-check.
           </p>
-          <dl className="flex gap-8 pt-2">
-            <div className="flex flex-col gap-1">
-              <dd className="font-mono text-2xl text-accent-500">18s</dd>
-              <dt className="text-[12px] uppercase tracking-[0.08em] text-brand-200">Median extract</dt>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dd className="font-mono text-2xl text-accent-500">99.2%</dd>
-              <dt className="text-[12px] uppercase tracking-[0.08em] text-brand-200">Line-item accuracy</dt>
-            </div>
-          </dl>
         </div>
 
-        <p className="text-[12px] text-brand-200">SOC 2 Type II · Documents never used for model training</p>
+        <p className="text-[12px] text-brand-200">Built, checked and deployed to Azure by GitHub Actions</p>
       </aside>
 
       <main className="grid place-items-center bg-white px-6 py-12">

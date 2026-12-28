@@ -52,7 +52,7 @@ export default function RegisterPage({ onSuccess }) {
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
         <header className="flex flex-col gap-2">
           <h1 className="text-[27px] font-semibold tracking-tight text-slate-900">Create your account</h1>
-          <p className="text-sm text-slate-500">Free while you evaluate — 25 statements included.</p>
+          <p className="text-sm text-slate-500">Free while you evaluate — 2 PDF extractions included.</p>
         </header>
 
         <div className="flex flex-col gap-4">

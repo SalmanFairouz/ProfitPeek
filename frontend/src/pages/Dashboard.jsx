@@ -31,6 +31,11 @@ export default function Dashboard() {
     );
   }, [reports, query]);
 
+  const lineItemCount = useMemo(
+    () => reports.reduce((sum, r) => sum + toRows(r.extractedData || r.data || {}).length, 0),
+    [reports],
+  );
+
   const firstName = (user?.email || 'there').split('@')[0];
 
   const confirmDelete = async () => {
@@ -68,7 +73,7 @@ export default function Dashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <CardStat label="Statements" value={String(reports.length)} />
-        <CardStat label="Line items extracted" value={String(reports.length * 10)} />
+        <CardStat label="Line items extracted" value={String(lineItemCount)} />
         <CardStat label="Latest upload" value={reports[0] ? formatDate(reports[0].createdAt || reports[0].uploadedAt) : '—'} />
         <CardStat label="Uploads used" value={`${maxUploads - uploadsRemaining} / ${maxUploads}`} />
       </div>
