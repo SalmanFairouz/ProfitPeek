@@ -29,17 +29,17 @@ export default function FileUpload({ file, onFile, onClear, accept = 'applicatio
 
   if (file) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5">
         <div className="flex items-center gap-4">
           <div
             aria-hidden="true"
-            className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-[11px] font-bold tracking-wide text-brand-700"
+            className="grid h-12 w-12 place-items-center rounded-xl bg-brand-soft text-[11px] font-bold tracking-wide text-brand-ink"
           >
             PDF
           </div>
           <div className="flex flex-col">
-            <span className="text-[15px] font-semibold text-slate-900">{file.name}</span>
-            <span className="text-[13px] text-slate-500">{formatBytes(file.size)} · ready to extract</span>
+            <span className="text-[15px] font-semibold text-ink">{file.name}</span>
+            <span className="text-[13px] text-ink-subtle">{formatBytes(file.size)} · ready to extract</span>
           </div>
         </div>
         <Button variant="secondary" size="sm" onClick={onClear}>
@@ -74,17 +74,17 @@ export default function FileUpload({ file, onFile, onClear, accept = 'applicatio
         }}
         className={[
           'flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed px-8 py-16 text-center transition-colors duration-150',
-          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700',
-          dragging ? 'border-accent-500 bg-emerald-50/70' : 'border-slate-300 bg-white hover:border-slate-400',
+          'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+          dragging ? 'border-highlight bg-positive-soft/70' : 'border-line-strong bg-surface hover:border-line-stronger',
         ].join(' ')}
       >
-        <div aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-50 text-xl text-brand-700">
+        <div aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-xl text-brand-ink">
           ↑
         </div>
-        <span className="text-lg font-semibold tracking-tight text-slate-900">Drag your income statement here</span>
-        <span className="text-sm text-slate-500">
+        <span className="text-lg font-semibold tracking-tight text-ink">Drag your income statement here</span>
+        <span className="text-sm text-ink-subtle">
           PDF up to {formatBytes(maxBytes)}, 5 pages max · or{' '}
-          <span className="font-semibold text-brand-700 underline">browse files</span>
+          <span className="font-semibold text-brand-ink underline">browse files</span>
         </span>
       </div>
 
@@ -97,7 +97,7 @@ export default function FileUpload({ file, onFile, onClear, accept = 'applicatio
       />
 
       {error ? (
-        <p role="alert" className="text-[13px] text-rose-700">
+        <p role="alert" className="text-[13px] text-danger">
           {error}
         </p>
       ) : null}

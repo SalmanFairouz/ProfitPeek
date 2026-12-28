@@ -43,8 +43,8 @@ export default function LoginPage({ onSuccess }) {
     <AuthLayout>
       <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
         <header className="flex flex-col gap-2">
-          <h1 className="text-[27px] font-semibold tracking-tight text-slate-900">Sign in to Profit Peak</h1>
-          <p className="text-sm text-slate-500">Pick up where you left off.</p>
+          <h1 className="text-[27px] font-semibold tracking-tight text-ink">Sign in to Profit Peak</h1>
+          <p className="text-sm text-ink-subtle">Pick up where you left off.</p>
         </header>
 
         <div className="flex flex-col gap-4">
@@ -76,9 +76,9 @@ export default function LoginPage({ onSuccess }) {
             {loading ? 'Signing in…' : 'Sign in'}
           </Button>
 
-          <p className="text-center text-[13.5px] text-slate-500">
+          <p className="text-center text-[13.5px] text-ink-subtle">
             New to Profit Peak?{' '}
-            <Link to="/register" className="font-semibold text-brand-700 hover:text-emerald-700">
+            <Link to="/register" className="font-semibold text-brand-ink hover:text-positive">
               Create one
             </Link>
           </p>

@@ -5,7 +5,7 @@ export default function LoadingSpinner({ size = 'md', label = 'Loading', classNa
     <span role="status" aria-live="polite" className={`inline-flex items-center gap-2 ${className}`}>
       <span
         aria-hidden="true"
-        className={`${SIZES[size] || SIZES.md} animate-spin rounded-full border-slate-200 border-t-accent-500`}
+        className={`${SIZES[size] || SIZES.md} animate-spin rounded-full border-line border-t-highlight`}
       />
       <span className="sr-only">{label}</span>
     </span>
@@ -20,7 +20,7 @@ export function SkeletonRows({ count = 5, widths = ['72%', '54%', '88%', '40%', 
         <div
           key={i}
           style={{ width: widths[i % widths.length] }}
-          className="h-4 animate-pulse rounded-md bg-slate-200/80"
+          className="h-4 animate-pulse rounded-md bg-fill-3/80"
         />
       ))}
     </div>

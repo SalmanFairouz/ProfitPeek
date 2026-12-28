@@ -48,7 +48,7 @@ export default function Modal({ open, onClose, title, description, children, act
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-brand-950/45 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 grid place-items-center bg-scrim-modal p-4 backdrop-blur-[1px]"
       onMouseDown={(e) => e.target === e.currentTarget && onClose?.()}
       onKeyDown={onKeyDown}
     >
@@ -57,22 +57,22 @@ export default function Modal({ open, onClose, title, description, children, act
         role="dialog"
         aria-modal="true"
         aria-label={typeof title === 'string' ? title : 'Dialog'}
-        className={`w-full ${maxWidth} animate-rise rounded-2xl bg-white p-6 shadow-2xl`}
+        className={`w-full ${maxWidth} animate-rise rounded-2xl bg-raised p-6 shadow-2xl ring-1 ring-inset ring-raised-line`}
       >
         <div className="flex items-start justify-between gap-3">
-          <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+          <h2 className="text-lg font-semibold text-ink">{title}</h2>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="grid h-8 w-8 place-items-center rounded-lg bg-slate-100 text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+            className="grid h-8 w-8 place-items-center rounded-lg bg-fill-2 text-ink-subtle transition-colors hover:bg-fill-3 hover:text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <span aria-hidden="true">×</span>
           </button>
         </div>
 
-        {description ? <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{description}</p> : null}
+        {description ? <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{description}</p> : null}
         {children ? <div className="mt-4">{children}</div> : null}
         {actions ? <div className="mt-6 flex justify-end gap-2.5">{actions}</div> : null}
       </div>

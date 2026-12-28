@@ -16,7 +16,7 @@ export default function AppLayout() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-canvas text-ink">
       <div className="flex">
         <Sidebar
           open={menuOpen}
@@ -37,7 +37,7 @@ export default function AppLayout() {
 
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-surface/95 backdrop-blur md:hidden"
       >
         {MOBILE_LINKS.map((l) => (
           <NavLink
@@ -46,13 +46,13 @@ export default function AppLayout() {
             className={({ isActive }) =>
               [
                 'flex min-h-[56px] flex-col items-center justify-center gap-1 text-[12px] font-medium transition-colors',
-                isActive ? 'text-brand-700' : 'text-slate-500',
+                isActive ? 'text-brand-ink' : 'text-ink-subtle',
               ].join(' ')
             }
           >
             {({ isActive }) => (
               <>
-                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-accent-500' : 'bg-slate-300'}`} />
+                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-highlight' : 'bg-fill-4'}`} />
                 {l.label}
               </>
             )}

@@ -139,25 +139,25 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 px-5 py-8 md:px-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          <h1 className="text-[26px] font-semibold tracking-tight text-slate-900">Edit report</h1>
-          <p className="text-[13.5px] text-slate-500">{report?.filename}</p>
+          <h1 className="text-[26px] font-semibold tracking-tight text-ink">Edit report</h1>
+          <p className="text-[13.5px] text-ink-subtle">{report?.filename}</p>
         </div>
 
         <div className="flex items-center gap-3">
           <span
             aria-live="polite"
             className={`min-w-[120px] text-right text-[13px] ${
-              status === 'error' ? 'text-rose-700' : status === 'saving' ? 'text-amber-700' : 'text-emerald-700'
+              status === 'error' ? 'text-danger' : status === 'saving' ? 'text-caution' : 'text-positive'
             }`}
           >
             {statusLabel}
           </span>
-          <label className="flex cursor-pointer items-center gap-2 text-[13px] text-slate-600">
+          <label className="flex cursor-pointer items-center gap-2 text-[13px] text-ink-muted">
             <input
               type="checkbox"
               checked={autoSave}
               onChange={(e) => setAutoSave(e.target.checked)}
-              className="h-4 w-4 cursor-pointer accent-brand-700"
+              className="h-4 w-4 cursor-pointer accent-primary"
             />
             Auto-save
           </label>
@@ -175,22 +175,22 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
           <table className="w-full border-collapse">
             <caption className="sr-only">Editable income statement line items</caption>
             <thead>
-              <tr className="bg-slate-50/80">
-                <th scope="col" className="px-5 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+              <tr className="bg-fill-1/80">
+                <th scope="col" className="px-5 py-3 text-left text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-subtle">
                   Line item
                 </th>
-                <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-subtle">
                   Amount ({meta.currency || 'USD'})
                 </th>
-                <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                <th scope="col" className="px-5 py-3 text-right text-[11.5px] font-semibold uppercase tracking-[0.08em] text-ink-subtle">
                   Confidence
                 </th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.key} className="border-t border-slate-100">
-                  <td className={`px-5 py-2.5 text-[14.5px] text-slate-700 ${row.subtotal ? 'font-semibold' : ''}`}>
+                <tr key={row.key} className="border-t border-line-soft">
+                  <td className={`px-5 py-2.5 text-[14.5px] text-ink-soft ${row.subtotal ? 'font-semibold' : ''}`}>
                     {row.label}
                   </td>
                   <td className="px-5 py-2.5 text-right">
@@ -198,7 +198,7 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
                       aria-label={`${row.label} amount`}
                       value={row.value}
                       onCommit={(n) => editRow(row.key, n)}
-                      className="w-40 rounded-lg border border-slate-200 px-2.5 py-1.5 text-right font-mono text-sm text-slate-900 transition-colors focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/12"
+                      className="w-40 rounded-lg border border-line-field bg-field px-2.5 py-1.5 text-right font-mono text-sm text-ink transition-colors focus:border-focus focus:outline-none focus:ring-4 focus:ring-focus-ring"
                     />
                   </td>
                   <td className="px-5 py-2.5 text-right">

@@ -22,12 +22,14 @@ src/
   api/normalize.js         extractedData ⇄ table rows, formatters, confidence tiers
   context/AuthContext.jsx  token in localStorage, login/register/logout, cross-tab sync
   context/ReportsContext.jsx  reports list cache + optimistic remove/upsert
+  context/ThemeContext.jsx    light/dark choice, device default, cross-tab sync
   context/ToastContext.jsx    useToast().success/error/info
   components/              Button Input Modal FileUpload LoadingSpinner Toast
-                           Navbar Sidebar Card ConfidenceBadge
+                           Navbar Sidebar Card ConfidenceBadge ThemeToggle
                            AppLayout ProtectedRoute AuthLayout
   pages/                   LoginPage RegisterPage Dashboard UploadFlow
                            ReportDetail ReportEditor Settings
+  index.css                theme colours for light and dark, all in one place
   App.jsx                  router + providers
 ```
 

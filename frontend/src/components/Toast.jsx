@@ -1,5 +1,5 @@
 const DOT = {
-  success: 'bg-accent-500',
+  success: 'bg-highlight',
   error: 'bg-rose-400',
   info: 'bg-sky-300',
 };
@@ -11,7 +11,7 @@ export default function ToastStack({ toasts = [], onDismiss }) {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="pointer-events-auto flex min-w-[264px] max-w-sm animate-toast items-center gap-3 rounded-xl bg-brand-900 px-4 py-3 text-sm text-brand-50 shadow-xl"
+          className="pointer-events-auto flex min-w-[264px] max-w-sm animate-toast items-center gap-3 rounded-xl bg-toast px-4 py-3 text-sm text-brand-50 shadow-xl ring-1 ring-inset ring-toast-line"
         >
           <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${DOT[t.variant] || DOT.info}`} />
           <span className="flex-1">{t.message}</span>
