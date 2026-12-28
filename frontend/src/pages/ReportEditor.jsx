@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api/client';
-import { formatNumber, fromRows, parseMoney, toRows } from '../api/normalize';
+import { fromRows, isValidCurrencyCode, toRows } from '../api/normalize';
+import AmountInput from '../components/AmountInput';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ConfidenceBadge from '../components/ConfidenceBadge';
@@ -28,6 +29,11 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
 
   const timer = useRef(null);
   const initial = useRef(null);
+  // Mirrors of the latest rows/meta, updated synchronously on every edit — persist()
+  // reads from these instead of closing over `rows`/`meta`, which would otherwise be
+  // whatever they were as of the render *before* the edit that scheduled the save.
+  const rowsRef = useRef(rows);
+  const metaRef = useRef(meta);
 
   useEffect(() => {
     let alive = true;
@@ -37,14 +43,18 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
         const r = res?.report || res;
         if (!alive) return;
         const extracted = r.extractedData || r.data || {};
-        setReport(r);
-        setRows(toRows(extracted));
-        setMeta({
+        const loadedRows = toRows(extracted);
+        const loadedMeta = {
           companyName: r.companyName || extracted.companyName || '',
           period: extracted.period || '',
           currency: extracted.currency || 'USD',
-        });
-        initial.current = JSON.stringify({ rows: toRows(extracted), meta });
+        };
+        setReport(r);
+        setRows(loadedRows);
+        setMeta(loadedMeta);
+        rowsRef.current = loadedRows;
+        metaRef.current = loadedMeta;
+        initial.current = JSON.stringify({ rows: loadedRows, meta: loadedMeta });
       } catch (e) {
         toast.error(e.message);
       } finally {
@@ -59,11 +69,16 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
   }, [reportId]);
 
   const persist = useCallback(async () => {
+    if (!isValidCurrencyCode(metaRef.current.currency)) {
+      setStatus('error');
+      toast.error('Currency must be a 3-letter code, e.g. USD.');
+      return false;
+    }
     setStatus('saving');
     try {
-      const payload = { ...meta, lineItems: fromRows(rows) };
+      const payload = { ...metaRef.current, lineItems: fromRows(rowsRef.current) };
       await api.updateReport(reportId, payload); // PUT /reports/:id
-      upsertReport({ id: reportId, ...meta, extractedData: payload });
+      upsertReport({ id: reportId, ...metaRef.current, extractedData: payload });
       setStatus('saved');
       onSave?.(payload);
       return true;
@@ -72,7 +87,7 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
       toast.error(e.message);
       return false;
     }
-  }, [meta, rows, reportId, upsertReport, onSave, toast]);
+  }, [reportId, upsertReport, onSave, toast]);
 
   /** Debounced auto-save: any edit schedules a PUT, latest edit wins. */
   const scheduleSave = useCallback(() => {
@@ -82,13 +97,21 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
     timer.current = setTimeout(persist, AUTOSAVE_MS);
   }, [autoSave, persist]);
 
-  const editRow = (key, raw) => {
-    setRows((list) => list.map((r) => (r.key === key ? { ...r, value: parseMoney(raw) } : r)));
+  const editRow = (key, nextValue) => {
+    setRows((list) => {
+      const next = list.map((r) => (r.key === key ? { ...r, value: nextValue } : r));
+      rowsRef.current = next;
+      return next;
+    });
     scheduleSave();
   };
 
   const editMeta = (key, value) => {
-    setMeta((m) => ({ ...m, [key]: value }));
+    setMeta((m) => {
+      const next = { ...m, [key]: value };
+      metaRef.current = next;
+      return next;
+    });
     scheduleSave();
   };
 
@@ -171,10 +194,10 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
                     {row.label}
                   </td>
                   <td className="px-5 py-2.5 text-right">
-                    <input
+                    <AmountInput
                       aria-label={`${row.label} amount`}
-                      value={formatNumber(row.value)}
-                      onChange={(e) => editRow(row.key, e.target.value)}
+                      value={row.value}
+                      onCommit={(n) => editRow(row.key, n)}
                       className="w-40 rounded-lg border border-slate-200 px-2.5 py-1.5 text-right font-mono text-sm text-slate-900 transition-colors focus:border-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-700/12"
                     />
                   </td>
@@ -189,7 +212,14 @@ export default function ReportEditor({ reportId: reportIdProp, onSave }) {
       </Card>
 
       <div className="flex justify-end gap-2.5">
-        <Button variant="secondary" onClick={() => navigate(`/reports/${reportId}`)}>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            // A waiting auto-save must never fire after Cancel.
+            clearTimeout(timer.current);
+            navigate(`/reports/${reportId}`);
+          }}
+        >
           Cancel
         </Button>
         <Button

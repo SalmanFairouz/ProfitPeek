@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
-import { formatNumber, fromRows, parseMoney, toRows } from '../api/normalize';
+import { fromRows, isValidCurrencyCode, toRows } from '../api/normalize';
+import AmountInput from '../components/AmountInput';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import ConfidenceBadge from '../components/ConfidenceBadge';
@@ -34,11 +35,12 @@ export default function UploadFlow({ onUploadSuccess }) {
   const [rows, setRows] = useState([]);
   const [meta, setMeta] = useState({ companyName: '', period: '', currency: 'USD' });
   const [saving, setSaving] = useState(false);
+  const [discarding, setDiscarding] = useState(false);
 
   const timer = useRef(null);
   const toast = useToast();
   const navigate = useNavigate();
-  const { upsertReport, uploadsRemaining, maxUploads, recordUpload } = useReports();
+  const { upsertReport, removeReport, uploadsRemaining, maxUploads, recordUpload } = useReports();
 
   useEffect(() => () => clearInterval(timer.current), []);
 
@@ -81,11 +83,15 @@ export default function UploadFlow({ onUploadSuccess }) {
     }
   };
 
-  const editRow = (key, raw) =>
-    setRows((list) => list.map((r) => (r.key === key ? { ...r, value: parseMoney(raw) } : r)));
+  const editRow = (key, nextValue) =>
+    setRows((list) => list.map((r) => (r.key === key ? { ...r, value: nextValue } : r)));
 
   /** PUT /reports/:id — persists any corrections made on the review step. */
   const saveReport = async () => {
+    if (!isValidCurrencyCode(meta.currency)) {
+      toast.error('Currency must be a 3-letter code, e.g. USD.');
+      return;
+    }
     setSaving(true);
     try {
       const payload = { ...meta, lineItems: fromRows(rows) };
@@ -98,6 +104,28 @@ export default function UploadFlow({ onUploadSuccess }) {
       toast.error(e.message);
     } finally {
       setSaving(false);
+    }
+  };
+
+  /**
+   * The /upload call already created the Report row (same transaction as the upload
+   * count increment), so Discard must delete it — otherwise it just sits there,
+   * never reviewed or saved. The upload still counts toward the limit either way;
+   * DELETE /reports/:id never decrements uploadCount.
+   */
+  const discardReport = async () => {
+    if (!result?.reportId) {
+      navigate('/dashboard');
+      return;
+    }
+    setDiscarding(true);
+    try {
+      await removeReport(result.reportId);
+      navigate('/dashboard');
+    } catch (e) {
+      toast.error(e.message || 'Failed to discard the report.');
+    } finally {
+      setDiscarding(false);
     }
   };
 
@@ -225,10 +253,10 @@ export default function UploadFlow({ onUploadSuccess }) {
                         {row.label}
                       </td>
                       <td className="px-5 py-2.5 text-right">
-                        <input
+                        <AmountInput
                           aria-label={`${row.label} amount`}
-                          value={formatNumber(row.value)}
-                          onChange={(e) => editRow(row.key, e.target.value)}
+                          value={row.value}
+                          onCommit={(n) => editRow(row.key, n)}
                           className="w-40 rounded-lg border border-transparent px-2.5 py-1.5 text-right font-mono text-sm text-slate-900 transition-colors hover:bg-slate-100 focus:border-brand-700 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-700/12"
                         />
                       </td>
@@ -243,7 +271,7 @@ export default function UploadFlow({ onUploadSuccess }) {
           </Card>
 
           <div className="flex justify-end gap-2.5">
-            <Button variant="secondary" onClick={() => navigate('/dashboard')}>
+            <Button variant="secondary" loading={discarding} onClick={discardReport}>
               Discard
             </Button>
             <Button variant="accent" loading={saving} onClick={saveReport}>

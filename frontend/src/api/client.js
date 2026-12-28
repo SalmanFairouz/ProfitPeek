@@ -7,6 +7,9 @@ export const getToken = () => localStorage.getItem(TOKEN_KEY);
 export const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
 export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
 
+/** Dispatched whenever a request 401s — localStorage alone doesn't tell the live AuthContext state in this tab. */
+export const AUTH_EXPIRED_EVENT = 'pp:auth-expired';
+
 /** Thrown for any non-2xx response so callers can `catch (e) { e.message }`. */
 export class ApiError extends Error {
   constructor(message, status, body) {
@@ -42,8 +45,13 @@ async function request(path, { method = 'GET', body, auth = true, isForm = false
   const data = text ? safeJson(text) : null;
 
   if (!res.ok) {
-    // 401 anywhere means the token is dead — drop it so route guards bounce to /login.
-    if (res.status === 401) clearToken();
+    // 401 anywhere means the token is dead — drop it and tell AuthContext (in this
+    // tab, clearing localStorage alone doesn't update its state) so route guards
+    // actually bounce to /login instead of still thinking we're signed in.
+    if (res.status === 401) {
+      clearToken();
+      window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+    }
     throw new ApiError(data?.message || data?.error || `Request failed (${res.status})`, res.status, data);
   }
   return data;

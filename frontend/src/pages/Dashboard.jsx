@@ -156,6 +156,7 @@ export default function Dashboard() {
 function ReportCard({ report, onView, onEdit, onDelete }) {
   const rows = toRows(report.extractedData || report.data || {});
   const revenue = rows.find((r) => r.key === 'revenue')?.value;
+  const currency = report.extractedData?.currency || report.currency || 'USD';
 
   return (
     <Card as="li" padded={false} className="flex flex-col overflow-hidden">
@@ -166,7 +167,7 @@ function ReportCard({ report, onView, onEdit, onDelete }) {
       >
         <div className="flex h-28 flex-col justify-between rounded-xl border border-slate-100 bg-[repeating-linear-gradient(135deg,#f8fafc_0_8px,#f1f5f9_8px_16px)] p-3">
           <span className="font-mono text-[10.5px] tracking-[0.06em] text-slate-400">INCOME STATEMENT</span>
-          <span className="font-mono text-xl text-brand-700">{revenue ? formatMoney(revenue) : '—'}</span>
+          <span className="font-mono text-xl text-brand-700">{revenue ? formatMoney(revenue, currency) : '—'}</span>
         </div>
         <div className="flex flex-col gap-1">
           <span className="text-[15px] font-semibold tracking-tight text-slate-900">

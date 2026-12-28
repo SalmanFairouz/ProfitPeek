@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { api, clearToken, getToken, setToken } from '../api/client';
+import { AUTH_EXPIRED_EVENT, api, clearToken, getToken, setToken } from '../api/client';
 
 const AuthContext = createContext(null);
 
@@ -29,6 +29,18 @@ export function AuthProvider({ children }) {
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
+  // A 401 means the token already expired server-side — client.js clears localStorage
+  // but that alone doesn't update this tab's state, so without this we'd still look
+  // signed in. Drop to logged-out so ProtectedRoute sends us to /login.
+  useEffect(() => {
+    const onAuthExpired = () => {
+      setTokenState(null);
+      setUser(null);
+    };
+    window.addEventListener(AUTH_EXPIRED_EVENT, onAuthExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onAuthExpired);
   }, []);
 
   const adopt = useCallback((res, fallbackEmail) => {

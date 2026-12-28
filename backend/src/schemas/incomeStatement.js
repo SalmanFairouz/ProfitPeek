@@ -22,10 +22,16 @@ const lineItemsSchema = z
   .object(Object.fromEntries(LINE_ITEM_KEYS.map((key) => [key, lineItemValueSchema.optional()])))
   .partial();
 
+const currencySchema = z
+  .string()
+  .trim()
+  .transform((v) => v.toUpperCase())
+  .refine((v) => /^[A-Z]{3}$/.test(v), "Currency must be a 3-letter code (e.g. USD)");
+
 const incomeStatementSchema = z.object({
   companyName: z.string().trim().default(""),
   period: z.string().trim().default(""),
-  currency: z.string().trim().default("USD"),
+  currency: currencySchema.default("USD"),
   lineItems: lineItemsSchema.default({}),
 });
 
