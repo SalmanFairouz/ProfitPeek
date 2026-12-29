@@ -17,7 +17,7 @@
 
 </div>
 
-<!-- VIDEO: on GitHub, edit this file, put the cursor on the empty line below, and drag the MP4 in. -->
+https://github.com/user-attachments/assets/31fdeb66-e352-496e-8db7-5e1a4143043f
 
 The app is simple: upload a financial PDF, AI extracts the income statement, and you review it and save it as a report. This repo is mainly about what surrounds it: **Docker, CI/CD and Azure**.
 
